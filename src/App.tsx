@@ -37,38 +37,40 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-yellow-100 p-4">
-      <div className="w-full max-w-md bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-8">
-        <h1 className="text-4xl font-black mb-8 text-center uppercase tracking-tighter">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-gray-50">
+      <div className="w-full max-w-md bg-white border border-gray-300 p-8">
+        <h1 className="text-3xl font-normal mb-8 text-center text-gray-900">
           Counter App
         </h1>
 
         {/* Input Section */}
         <div className="mb-8">
-          <label className="block font-bold text-lg mb-2">number limit:</label>
+          <label className="block text-sm font-normal mb-2 text-gray-700">
+            number limit:
+          </label>
           <input
             type="number"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             disabled={limit !== null}
-            className="w-full border-4 border-black p-3 text-xl font-bold focus:outline-none focus:bg-yellow-50 disabled:bg-gray-100 disabled:text-gray-400"
+            className="w-full border border-gray-400 bg-white p-3 text-base font-normal text-gray-900 focus:outline-none focus:border-gray-600 disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
             placeholder="Enter limit..."
           />
-          {error && <p className="text-red-600 font-bold mt-2 text-sm">{error}</p>}
+          {error && <p className="text-red-600 font-normal mt-2 text-sm">{error}</p>}
         </div>
 
         {/* Control Buttons (Start/Reset) */}
-        <div className="flex gap-4 mb-8">
+        <div className="flex gap-3 mb-8">
           <button
             onClick={handleStart}
             disabled={limit !== null}
-            className="flex-1 bg-green-400 border-4 border-black p-3 font-bold text-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+            className="flex-1 border border-gray-400 bg-gray-200 p-3 text-base font-normal text-gray-900 hover:bg-gray-300 disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
           >
             start
           </button>
           <button
             onClick={handleReset}
-            className="flex-1 bg-red-400 border-4 border-black p-3 font-bold text-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all"
+            className="flex-1 border border-gray-400 bg-gray-200 p-3 text-base font-normal text-gray-900 hover:bg-gray-300"
           >
             reset
           </button>
@@ -79,16 +81,16 @@ function App() {
           <button
             onClick={decrement}
             disabled={limit === null || count === 0}
-            className="w-16 h-16 flex items-center justify-center bg-blue-400 border-4 border-black text-4xl font-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+            className="w-14 h-14 flex items-center justify-center border border-gray-400 bg-gray-200 text-2xl font-normal text-gray-900 hover:bg-gray-300 disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
           >
             -
           </button>
 
-          <div className="text-center">
-            <div className="text-5xl font-black">
+          <div className="text-center px-6 py-3 bg-gray-50 border border-gray-300">
+            <div className="text-4xl font-normal text-gray-900">
               {count}
-              <span className="text-3xl text-gray-500 mx-1">/</span>
-              <span className="text-3xl text-gray-500">
+              <span className="text-2xl mx-1 text-gray-600">/</span>
+              <span className="text-2xl text-gray-600">
                 {limit === null ? 'n' : limit}
               </span>
             </div>
@@ -97,7 +99,7 @@ function App() {
           <button
             onClick={increment}
             disabled={limit === null || count >= limit}
-            className="w-16 h-16 flex items-center justify-center bg-blue-400 border-4 border-black text-4xl font-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+            className="w-14 h-14 flex items-center justify-center border border-gray-400 bg-gray-200 text-2xl font-normal text-gray-900 hover:bg-gray-300 disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed"
           >
             +
           </button>

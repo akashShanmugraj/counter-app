@@ -1,10 +1,56 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import confetti from 'canvas-confetti'
 
 function App() {
   const [limit, setLimit] = useState<number | null>(null)
   const [count, setCount] = useState(0)
   const [inputValue, setInputValue] = useState('')
   const [error, setError] = useState('')
+  const confettiTriggered = useRef(false)
+
+  // Trigger confetti when count reaches limit
+  useEffect(() => {
+    if (limit !== null && count === limit && !confettiTriggered.current) {
+      confettiTriggered.current = true
+      
+      // Create a colorful confetti burst
+      const duration = 3000
+      const animationEnd = Date.now() + duration
+      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 }
+
+      function randomInRange(min: number, max: number) {
+        return Math.random() * (max - min) + min
+      }
+
+      const interval = setInterval(function() {
+        const timeLeft = animationEnd - Date.now()
+
+        if (timeLeft <= 0) {
+          return clearInterval(interval)
+        }
+
+        const particleCount = 50 * (timeLeft / duration)
+        
+        confetti({
+          ...defaults,
+          particleCount,
+          origin: { x: randomInRange(0.1, 0.9), y: Math.random() - 0.2 }
+        })
+        confetti({
+          ...defaults,
+          particleCount,
+          origin: { x: randomInRange(0.1, 0.9), y: Math.random() - 0.2 }
+        })
+      }, 250)
+    }
+  }, [count, limit])
+
+  // Reset confetti trigger when limit changes or resets
+  useEffect(() => {
+    if (limit === null || count < limit) {
+      confettiTriggered.current = false
+    }
+  }, [limit, count])
 
   const handleStart = () => {
     const parsed = parseInt(inputValue, 10)
